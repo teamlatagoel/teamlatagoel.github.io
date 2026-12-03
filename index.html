@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2a0610">
-<title>Lucky 101 Draw</title>
+<meta name="theme-color" content="#0f1f3d">
+<title>Alpha Team Lucky Draw</title>
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE festive stage show · IDEA a lit carnival prize wheel · PICTURE the wheel fills the phone screen
-   COLOUR deep maroon night, gold rim, jewel segments · TYPE Baloo 2 + Hind · LAYOUT wheel-first full viewport, details below */
-:root{--bg:#2a0610;--gold:#f6c445;--ink:#fff6e6;--mute:#f1d6b3}
+/* VOICE festive stage show · IDEA a lit prize wheel in Alpha Team colours · PICTURE the wheel fills the phone screen
+   COLOUR Alpha navy night, gold rim, navy/gold/blue segments · TYPE Baloo 2 + Hind · LAYOUT wheel-first full viewport, details below */
+:root{--bg:#0b1630;--navy:#213a6b;--gold:#e9b949;--ink:#f7f4ec;--mute:#c9d3e6}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:radial-gradient(circle at 50% 35%,#7d1428 0,#4a0a18 40%,var(--bg) 75%) fixed var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;background:radial-gradient(circle at 50% 35%,#2b4a86 0,#172c57 40%,var(--bg) 78%) fixed var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big,.wname{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
 button{font:600 15px Hind,sans-serif;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -23,26 +24,28 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <style>
 .stage{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,28px);padding:max(10px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
 .top{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.top h1{font-size:clamp(24px,6vw,40px);color:var(--gold);text-shadow:0 2px 0 #7a1a00}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:clamp(46px,12vw,64px);height:auto;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 4px 12px rgba(0,0,0,.4);background:#fff}
+.top h1{font-size:clamp(22px,5.6vw,38px);color:var(--gold);text-shadow:0 2px 0 #0a1428}
 .top .sub{font-size:13px;color:var(--mute);margin-top:2px}
 .ctrls{display:flex;gap:8px;flex:none}
-.ic{width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,196,69,.55);background:rgba(0,0,0,.25);color:var(--gold);font-size:19px;display:grid;place-items:center}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid rgba(233,185,73,.6);background:rgba(5,12,28,.35);color:var(--gold);font-size:19px;display:grid;place-items:center}
 .wheelwrap{width:100%;display:grid;place-items:center}
 .wheel{position:relative;width:var(--d);height:var(--d)}
 .wheel canvas{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;left:50%;top:calc(var(--d)*-.015);transform:translateX(-50%);width:calc(var(--d)*.11);z-index:2;filter:drop-shadow(0 4px 4px rgba(0,0,0,.55));transform-origin:50% 25%}
 .pin.tick{animation:tk .12s ease-out}
 @keyframes tk{40%{transform:translateX(-50%) rotate(-16deg)}}
-.bar{width:100%;max-width:560px;background:rgba(0,0,0,.3);border:1px solid rgba(246,196,69,.35);border-radius:18px;padding:12px 16px;text-align:center}
+.bar{width:100%;max-width:560px;background:rgba(5,12,28,.45);border:1px solid rgba(233,185,73,.4);border-radius:18px;padding:12px 16px;text-align:center}
 .status{font-size:14px;color:var(--mute)}
 .big{font-size:clamp(36px,10vw,56px);color:var(--gold);font-variant-numeric:tabular-nums}
 .meta{font-size:13px;color:var(--mute)}
+.tag{font:800 clamp(14px,3.6vw,18px) "Baloo 2",sans-serif;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;opacity:.9}
 </style>
 <div class="stage">
   <div class="top" id="top">
-    <div><h1>Lucky 101 Draw</h1><div class="sub">Team Lata Goel · 100 PV CNC till CNC · 12:00 noon IST</div></div>
+    <div class="brand"><img src="logo.png" alt="Alpha Team logo" width="64" height="64"><div><h1>Lucky Draw</h1><div class="sub" id="sub">Alpha Team · Live at 12:00 noon IST</div></div></div>
     <div class="ctrls">
-      <button class="ic" id="snd" type="button" aria-label="Turn sound on">🔈</button>
+      <button class="ic" id="snd" type="button" aria-label="Turn sound off">🔊</button>
       <button class="ic" id="fs" type="button" aria-label="Full screen">⛶</button>
     </div>
   </div>
@@ -54,29 +57,37 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   </div>
   <div class="bar" id="bar" aria-live="polite">
     <div class="status" id="status">Loading…</div>
-    <div class="big" id="big">--:--</div>
+    <div class="big" id="big">--:--</div><div class="meta" id="bby"></div>
     <div class="meta" id="meta"></div>
   </div>
+  <div class="tag">Dream big. Achieve big.</div>
 </div>
 
 <style>
-.win{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(20,2,8,.78);backdrop-filter:blur(3px);padding:20px}
+.win{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(5,12,28,.8);backdrop-filter:blur(3px);padding:20px}
 .win.on{display:grid;animation:pop .5s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.9)}}
-.card{max-width:520px;width:100%;text-align:center;background:radial-gradient(circle at 50% 0,#8d1a30,#3d0812);border:2px solid var(--gold);border-radius:24px;padding:28px 20px;box-shadow:0 0 60px rgba(246,196,69,.35)}
+.card{max-width:520px;width:100%;text-align:center;background:radial-gradient(circle at 50% 0,#2f5aa8,#132a55);border:2px solid var(--gold);border-radius:24px;padding:28px 20px;box-shadow:0 0 60px rgba(233,185,73,.35)}
 .card .lbl{color:var(--mute);font-size:15px}
-.trophy{font-size:64px;line-height:1}
-.wname{font-size:clamp(36px,11vw,60px);color:#fff;margin:10px 0 6px;text-wrap:balance;text-shadow:0 3px 0 #7a1a00}
+.trophy{font-size:64px;line-height:1}.card img{width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--gold);margin-bottom:6px}
+.wname{font-size:clamp(36px,11vw,60px);color:#fff;margin:10px 0 6px;text-wrap:balance;text-shadow:0 3px 0 #0a1428}
+.wby{color:var(--mute);font-size:clamp(16px,4.5vw,20px);margin:-2px 0 8px}
 .card .amt{color:var(--gold);font:800 22px "Baloo 2",sans-serif}
 .close{margin-top:18px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
 </style>
+<style>
+.tap{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;background:var(--gold);color:#0b1630;border:0;border-radius:999px;padding:12px 22px;min-height:44px;font:700 16px Hind,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45);animation:pulse 1.6s ease-in-out infinite;white-space:nowrap}
+.tap[hidden]{display:none}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
+</style>
+<button class="tap" id="tap" type="button">🔊 Tap anywhere for sound &amp; music</button>
 <div class="win" id="win" role="dialog" aria-label="Winner">
   <div class="card">
-    <div class="trophy">🏆</div>
-    <div class="lbl" id="wdate">Today's Lucky Draw Winner</div>
-    <div class="wname" id="wname"></div>
-    <div class="amt">Congratulations!</div>
+    <img src="logo.png" alt="" width="84" height="84"><div class="trophy">🏆</div>
+    <div class="lbl" id="wdate">Lucky Draw Winner</div>
+    <div class="wname" id="wname"></div><div class="wby" id="wby"></div>
+    <div class="amt">Congratulations!</div><div class="tag" style="margin-top:8px">Dream big. Achieve big.</div>
     <button class="close" id="wclose" type="button">Close</button>
   </div>
 </div>
@@ -86,7 +97,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .more{max-width:900px;margin:0 auto;padding:28px 16px 48px}
 .more h2{font-size:26px;color:var(--gold);margin:22px 0 10px}
 .names{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.names li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px}
+.names li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.12)}
 th{color:var(--gold);font-weight:600}
@@ -98,18 +109,18 @@ td:last-child,th:last-child{text-align:right}
   <h2>Today's participants</h2>
   <ul class="names" id="names"><li class="empty">List not available yet</li></ul>
   <h2>Past winners</h2>
-  <table><thead><tr><th>Date</th><th>Winner</th><th>Participants</th></tr></thead><tbody id="hist"><tr><td colspan="3" class="empty">No draws yet</td></tr></tbody></table>
-  <p class="foot">Everyone sees the same spin and the same winner at the same moment. Keep this page open — the wheel spins by itself at 12:00 noon.</p>
+  <table><thead><tr><th>Date</th><th>Draw</th><th>Winner</th><th>Participants</th></tr></thead><tbody id="hist"><tr><td colspan="4" class="empty">No draws yet</td></tr></tbody></table>
+  <p class="foot"><img src="logo-full.png" alt="Alpha Team — High Performance Leadership. Dream big. Achieve big." width="150" style="display:block;margin:0 auto 14px;border-radius:12px;background:#fff;padding:8px">Everyone sees the same spin and the same winner at the same moment. Keep this page open — the wheel spins by itself at 12:00 noon.</p>
 </div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const SPIN_MS=16000;
-const SEG=[['#e63946','#a4161a'],['#f6c445','#d99a00'],['#2a9d8f','#14665d'],['#3a86ff','#1b4fbf'],['#ff7b00','#c24d00'],['#8338ec','#5014a8'],['#06a77d','#03714f'],['#ff006e','#b00050']];
-const LIGHT=new Set([1]);
-let data=null,draws=[],cur=null,names=[],winIdx=-1,spinAt=0,soundOn=false,shown=false,lastSeg=-1,actx=null,D=300,dpr=1,wheelImg=null;
-const cv=$('cv'),ctx=cv.getContext('2d');
+const SPIN_MS=30000;
+const SEG=[['#2b4a86','#152a55'],['#f2cc6a','#c9971c'],['#3f78d6','#1f4fa3'],['#ffffff','#dfe5f1'],['#1d3561','#0c1a36'],['#e9b949','#b88310'],['#5a8fe6','#2f5fb8'],['#fbf3dc','#e6d6a8']];
+const LIGHT=new Set([1,3,5,7]);
+let data=null,draws=[],cur=null,byList=[],names=[],winIdx=-1,spinAt=0,soundOn=true,nextStep=0,stepN=0,shown=false,lastSeg=-1,actx=null,D=300,dpr=1,wheelImg=null;
+const cv=$('cv'),ctx=cv.getContext('2d');const logo=new Image();logo.src='logo.png';
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function decodeW(w,date){try{const b=atob(w);let o='';for(let i=0;i<b.length;i++)o+=String.fromCharCode(b.charCodeAt(i)^date.charCodeAt(i%date.length));return parseInt(o,10)}catch(e){return -1}}
@@ -127,15 +138,15 @@ function buildWheel(){
   for(let i=0;i<n;i++){
     const a0=-Math.PI/2+i*seg,k=names.length?(i%SEG.length===0&&i===n-1&&n>1?2:i%SEG.length):0;
     const g=x.createRadialGradient(0,0,R*.15,0,0,R);g.addColorStop(0,SEG[k][0]);g.addColorStop(1,SEG[k][1]);
-    x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a0,a0+seg);x.closePath();x.fillStyle=names.length?g:'#5a0f1c';x.fill();
+    x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a0,a0+seg);x.closePath();x.fillStyle=names.length?g:'#1d3561';x.fill();
     x.strokeStyle='rgba(255,240,200,.55)';x.lineWidth=Math.max(1,S*.003);x.stroke();
     if(names.length){
       x.save();x.rotate(a0+seg/2);x.textAlign='right';x.textBaseline='middle';
       let fs=Math.min(S*.06,seg*R*.42);const maxW=R*.64,minF=S*.022;x.font=`800 ${fs}px "Baloo 2",sans-serif`;
       while(x.measureText(names[i]).width>maxW&&fs>minF){fs*=.94;x.font=`800 ${fs}px "Baloo 2",sans-serif`}
       let t=names[i];while(x.measureText(t).width>maxW&&t.length>3)t=t.slice(0,-2)+'…';
-      x.lineJoin='round';x.lineWidth=fs*.16;x.strokeStyle='rgba(0,0,0,.35)';x.strokeText(t,R*.93,0);
-      x.fillStyle=LIGHT.has(k)?'#3d0812':'#fff';x.fillText(t,R*.93,0);x.restore();
+      x.lineJoin='round';x.lineWidth=fs*.14;x.strokeStyle=LIGHT.has(k)?'rgba(255,255,255,.5)':'rgba(0,0,0,.35)';x.strokeText(t,R*.93,0);
+      x.fillStyle=LIGHT.has(k)?'#132a55':'#fff';x.fillText(t,R*.93,0);x.restore();
     }
   }
   // gloss
@@ -150,7 +161,7 @@ function frame(rot,now){
   ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=S*.04;ctx.shadowOffsetY=S*.015;
   const rg=ctx.createLinearGradient(0,-C,0,C);rg.addColorStop(0,'#fff0a8');rg.addColorStop(.3,'#f6c445');rg.addColorStop(.7,'#b8860b');rg.addColorStop(1,'#f6c445');
   ctx.beginPath();ctx.arc(0,0,C*.985,0,Math.PI*2);ctx.fillStyle=rg;ctx.fill();ctx.shadowColor='transparent';
-  ctx.beginPath();ctx.arc(0,0,R*1.035,0,Math.PI*2);ctx.fillStyle='#4a0a18';ctx.fill();
+  ctx.beginPath();ctx.arc(0,0,R*1.035,0,Math.PI*2);ctx.fillStyle='#0f1f3d';ctx.fill();
   // bulbs
   const nb=24,ph=Math.floor(now/350);
   for(let i=0;i<nb;i++){const a=i/nb*Math.PI*2,bx=Math.cos(a)*C*.925,by=Math.sin(a)*C*.925,on=(i+ph)%2===0,r=S*.011;
@@ -159,10 +170,10 @@ function frame(rot,now){
   // face
   ctx.rotate(rot);ctx.drawImage(wheelImg,-C,-C,S,S);ctx.rotate(-rot);
   // hub
-  const hg=ctx.createRadialGradient(-S*.02,-S*.02,S*.01,0,0,S*.1);hg.addColorStop(0,'#fff3b0');hg.addColorStop(.5,'#f6c445');hg.addColorStop(1,'#8a5a00');
+  const hg=ctx.createRadialGradient(-S*.02,-S*.02,S*.01,0,0,S*.1);hg.addColorStop(0,'#fff3b0');hg.addColorStop(.5,'#e9b949');hg.addColorStop(1,'#8a5a00');
   ctx.beginPath();ctx.arc(0,0,S*.1,0,Math.PI*2);ctx.fillStyle=hg;ctx.fill();
-  ctx.beginPath();ctx.arc(0,0,S*.078,0,Math.PI*2);ctx.fillStyle='#5a0f1c';ctx.fill();
-  ctx.fillStyle='#f6c445';ctx.font=`800 ${S*.06}px "Baloo 2",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('101',0,S*.006);
+  ctx.beginPath();ctx.arc(0,0,S*.084,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  if(logo.complete&&logo.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(0,0,S*.084,0,Math.PI*2);ctx.clip();ctx.drawImage(logo,-S*.084,-S*.084,S*.168,S*.168);ctx.restore()}
   ctx.restore();
 }
 const finalRot=()=>{const seg=Math.PI*2/names.length;return 14*Math.PI*2-(winIdx+.5+jitter(data.date))*seg};
@@ -170,25 +181,45 @@ const ease=t=>1-Math.pow(1-t,4);
 const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 
 function loop(){
-  const now=Date.now();if(draws.length>1)pick();
+  const now=Date.now();music(now);if(draws.length>1)pick();
   if(!data||!names.length){frame((now/12000)%(Math.PI*2),now);requestAnimationFrame(loop);return}
   if(now<spinAt){
-    $('status').textContent=`${data.date} draw starts in`;$('big').textContent=fmt(Math.ceil((spinAt-now)/1000));
+    $('status').textContent=`${data.ttl} · ${data.date} · starts in`;$('big').textContent=fmt(Math.ceil((spinAt-now)/1000));
     frame((now/9000)%(Math.PI*2),now);
   }else{
     const t=Math.min(1,(now-spinAt)/SPIN_MS),rot=finalRot()*ease(t);frame(rot,now);
     const n=names.length,seg=Math.PI*2/n,cur=Math.floor((((-rot)%(Math.PI*2))+Math.PI*2)%(Math.PI*2)/seg);
     if(cur!==lastSeg&&t<1){lastSeg=cur;tick()}
-    if(t<1){$('status').textContent='Spinning…';$('big').textContent=names[cur]||'🎡'}
-    else{$('status').textContent=`${data.date} · Today's Lucky Draw Winner`;$('big').textContent=names[winIdx];
-      if(!shown){shown=true;$('wname').textContent=names[winIdx];$('wdate').textContent=`${data.date} · Today's Lucky Draw Winner`;$('win').classList.add('on');
+    if(t<1){$('status').textContent=`${data.ttl} · Spinning…`;$('big').textContent=names[cur]||'🎡'}
+    else{$('status').textContent=`${data.ttl} Winner · ${data.date}`;$('big').textContent=names[winIdx];$('bby').textContent=byText();
+      if(!shown){shown=true;$('wname').textContent=names[winIdx];$('wby').textContent=byText();$('wdate').textContent=`${data.ttl} Winner · ${data.date}`;$('win').classList.add('on');
         if(now-spinAt<SPIN_MS+120000){confetti();clap()}}}
   }
   requestAnimationFrame(loop);
 }
+// original festive loop (dhol + tabla + shehnai-style tune), synthesised live — no recorded music
+const STEP=60/132/2,MEL=[0,null,2,4,7,null,4,2,4,7,9,null,7,4,2,0, 2,null,4,7,9,null,12,9,7,9,7,4,2,null,0,null];
+function audioOn(){return soundOn&&actx&&actx.state==='running'}
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+dec)}
+function dha(t){const o=actx.createOscillator(),g=actx.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(48,t+.22);env(g,t,.005,.55,.3);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.32)}
+function na(t,v){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(720,t);o.frequency.exponentialRampToValueAtTime(560,t+.08);env(g,t,.002,.22*v,.12);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.14)}
+function shk(t){const b=actx.createBuffer(1,1200,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/250);const s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();f.type='highpass';f.frequency.value=6000;g.gain.value=.12;s.buffer=b;s.connect(f).connect(g).connect(actx.destination);s.start(t)}
+function note(t,semi,len){const f0=293.66*Math.pow(2,semi/12),o=actx.createOscillator(),l=actx.createOscillator(),lg=actx.createGain(),fl=actx.createBiquadFilter(),g=actx.createGain();
+  o.type='sawtooth';o.frequency.value=f0;l.frequency.value=5.5;lg.gain.value=f0*.012;l.connect(lg).connect(o.frequency);fl.type='lowpass';fl.frequency.value=2200;fl.Q.value=4;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.07,t+.04);g.gain.setValueAtTime(.07,t+len*.7);g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+  o.connect(fl).connect(g).connect(actx.destination);o.start(t);l.start(t);o.stop(t+len+.02);l.stop(t+len+.02)}
+function fanfare(){if(!audioOn())return;const t=actx.currentTime+.05;[0,4,7,12,16,19,24].forEach((n,i)=>note(t+i*.11,n,i===6?1.2:.2));dha(t);dha(t+.66)}
+function music(now){
+  if(!audioOn()||!names.length){nextStep=0;return}
+  const playing=now>spinAt-25000&&now<spinAt+SPIN_MS+14000;if(!playing){nextStep=0;return}
+  if(!nextStep||nextStep<actx.currentTime)nextStep=actx.currentTime+.05;
+  while(nextStep<actx.currentTime+.25){const k=stepN%16,m=MEL[stepN%32];
+    if([0,3,6,8,11,14].includes(k))dha(nextStep);if([2,5,7,10,13,15].includes(k))na(nextStep,k%2?1:.7);shk(nextStep);
+    if(m!==null)note(nextStep,m,STEP*1.8);nextStep+=STEP;stepN++}
+}
 function tick(){const p=document.querySelector('.pin');p.classList.remove('tick');void p.offsetWidth;p.classList.add('tick');
-  if(!soundOn||!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=1200;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.05);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.06)}
-function clap(){if(!soundOn||!actx)return;for(let k=0;k<22;k++){const b=actx.createBuffer(1,4000,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/500);const s=actx.createBufferSource();s.buffer=b;const g=actx.createGain();g.gain.value=.6;s.connect(g).connect(actx.destination);s.start(actx.currentTime+k*.12+Math.random()*.06)}}
+  if(!audioOn())return;const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=1200;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.05);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.06)}
+function clap(){if(!audioOn())return;fanfare();for(let k=0;k<22;k++){const b=actx.createBuffer(1,4000,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/500);const s=actx.createBufferSource();s.buffer=b;const g=actx.createGain();g.gain.value=.6;s.connect(g).connect(actx.destination);s.start(actx.currentTime+k*.12+Math.random()*.06)}}
 function confetti(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const c=$('fx'),x=c.getContext('2d'),r=Math.min(2,devicePixelRatio||1);c.width=innerWidth*r;c.height=innerHeight*r;x.scale(r,r);
@@ -198,14 +229,20 @@ function confetti(){
     if(Date.now()-t0<8000)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})();
 }
 
-$('snd').addEventListener('click',()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume();soundOn=!soundOn;$('snd').textContent=soundOn?'🔊':'🔈';$('snd').setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on')}catch(e){}});
+function unlock(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume().then(syncTap)}catch(e){}}
+function syncTap(){$('tap').hidden=!(soundOn&&!(actx&&actx.state==='running'))}
+addEventListener('pointerdown',unlock,{passive:true});addEventListener('keydown',unlock);
+$('tap').addEventListener('click',unlock);
+$('snd').addEventListener('click',e=>{e.stopPropagation();soundOn=!soundOn;if(soundOn)unlock();$('snd').textContent=soundOn?'🔊':'🔈';$('snd').setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on');syncTap()});
+syncTap();
 $('fs').addEventListener('click',()=>{const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}}catch(e){}});
 $('wclose').addEventListener('click',()=>$('win').classList.remove('on'));
 
+function byText(){const b=(byList[winIdx]||'').trim();return b&&b.toLowerCase()!==String(names[winIdx]).trim().toLowerCase()?`(${b})`:''}
 function render(){
   $('names').innerHTML=names.length?names.map(n=>`<li>${esc(n)}</li>`).join(''):'<li class="empty">Today&#39;s list is not available yet</li>';
   const h=(data&&data.history)||[];
-  $('hist').innerHTML=h.length?h.slice().reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.winner)}</td><td>${esc(r.count)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">No draws yet</td></tr>';
+  $('hist').innerHTML=h.length?h.slice().reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.title||'Lucky 101')}</td><td>${esc(r.winner)}</td><td>${esc(r.count)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No draws yet</td></tr>';
 }
 async function load(){
   try{
@@ -225,8 +262,8 @@ async function load(){
 function pick(){
   const now=Date.now();let d=draws.find(x=>now<Date.parse(x.spinAt)+SPIN_MS+25000)||draws[draws.length-1];
   if(d===cur)return;cur=d;
-  names=d.names;winIdx=decodeW(d.w,d.date);spinAt=Date.parse(d.spinAt);shown=false;lastSeg=-1;$('win').classList.remove('on');
-  data.date=d.date;
+  names=d.names;byList=d.by||[];winIdx=decodeW(d.w,d.date);$('bby').textContent='';spinAt=Date.parse(d.spinAt);shown=false;lastSeg=-1;$('win').classList.remove('on');
+  data.date=d.date;const ttl=d.title||'Lucky Draw';$('sub').textContent='Alpha Team · '+ttl+' · Live at '+new Date(spinAt).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});data.ttl=ttl;
   $('meta').textContent=(draws.length>1?`Draw ${draws.indexOf(d)+1} of ${draws.length} · `:'')+`${names.length} participants · registrations: ${d.range||''}`;
   render();buildWheel();
 }

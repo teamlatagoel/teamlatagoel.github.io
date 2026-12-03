@@ -5,12 +5,13 @@ Usage:
   python3 make_data.py data.json --note "text"    # no draw today; show a message
 
 spec.json:
-  {"start": "12:00", "gap_sec": 90,
-   "draws": [{"date": "DD/MM/YYYY", "range": "text", "names": ["A", "B"]}, ...]}
+  {"start": "12:00", "gap_sec": 120,
+   "draws": [{"title": "Lucky 101", "date": "DD/MM/YYYY", "range": "text", "names": [{"name": "A", "by": "Submitted By"}, "B"]}, ...]}
+  (a name can be a plain string or {"name", "by"}; "by" = who submitted the form)
   All draws spin today, back to back: the first at `start` (IST), each next one
   gap_sec later. Each winner is picked with secrets.randbelow.
 
-Prints one line per draw:  DD/MM/YYYY<TAB>winner name
+Prints one line per draw:  title<TAB>DD/MM/YYYY<TAB>winner<TAB>submitted by
 Draws already in data.json from earlier days are moved into "history".
 """
 import base64, datetime, json, os, secrets, sys
@@ -34,7 +35,7 @@ today = datetime.datetime.now(IST).date()
 for d in old.get("draws", []):
     if not d.get("names") or any(h["date"] == d["date"] for h in hist):
         continue
-    hist.append({"date": d["date"], "winner": d["names"][dec(d["w"], d["date"])], "count": len(d["names"])})
+    hist.append({"date": d["date"], "title": d.get("title", "Lucky 101"), "winner": d["names"][dec(d["w"], d["date"])], "count": len(d["names"])})
 
 out = {"history": hist[-60:], "draws": []}
 if sys.argv[2] == "--note":
@@ -43,17 +44,22 @@ else:
     spec = json.load(open(sys.argv[2]))
     h, m = map(int, spec.get("start", "12:00").split(":"))
     t0 = datetime.datetime.combine(today, datetime.time(h, m), IST)
-    gap = int(spec.get("gap_sec", 90))
+    gap = int(spec.get("gap_sec", 120))
     for k, d in enumerate(spec["draws"]):
-        names = [n.strip() for n in d["names"] if n.strip()]
+        raw = [n if isinstance(n, dict) else {"name": n} for n in d["names"]]
+        raw = [r for r in raw if str(r.get("name", "")).strip()]
+        names = [r["name"].strip() for r in raw]
+        by = [str(r.get("by", "")).strip() for r in raw]
         assert names, "draw has no names: " + d["date"]
         idx = secrets.randbelow(len(names))
         out["draws"].append({
             "date": d["date"],
+            "title": d.get("title", "Lucky Draw"),
             "range": d.get("range", ""),
             "spinAt": (t0 + datetime.timedelta(seconds=gap * k)).isoformat(),
             "names": names,
+            "by": by,
             "w": enc(idx, d["date"]),
         })
-        print(f"{d['date']}\t{names[idx]}")
+        print(f"{d.get('title','Lucky Draw')}\t{d['date']}\t{names[idx]}\t{by[idx]}")
 json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
