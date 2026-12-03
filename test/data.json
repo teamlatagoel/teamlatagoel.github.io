@@ -5,69 +5,59 @@
    "date": "06/11/2026",
    "title": "Lucky 101",
    "range": "Nov wheel 1 of 5 · registrations 05/11–14/11",
-   "spinAt": "2026-12-03T16:01:00+05:30",
+   "spinAt": "2026-12-03T16:05:00+05:30",
    "names": [
-    "Gaurav Goel",
-    "Madhu Gupta",
     "Reema. Bansal",
-    "Lata goel"
+    "Praveen Goel"
    ],
    "by": [
-    "Gaurav Goel",
-    "Madhu Gupta",
     "Reema Bansal",
     "Praveen Goel"
    ],
-   "w": "Ag=="
+   "w": "AA=="
   },
   {
    "date": "10/11/2026",
    "title": "Lucky 101",
    "range": "Nov wheel 2 of 5 · registrations 05/11–14/11",
-   "spinAt": "2026-12-03T16:02:10+05:30",
+   "spinAt": "2026-12-03T16:06:10+05:30",
    "names": [
-    "Gaurav Goel",
-    "Madhu Gupta",
-    "Veena Sharda"
+    "Reema. Bansal",
+    "Lata goel"
    ],
    "by": [
-    "Gaurav Goel",
-    "Madhu Gupta",
-    "Veena Sharda"
+    "Reema Bansal",
+    "Praveen Goel"
    ],
-   "w": "AA=="
+   "w": "AQ=="
   },
   {
    "date": "11/11/2026",
    "title": "Lucky 101",
    "range": "Nov wheel 3 of 5 · registrations 05/11–14/11",
-   "spinAt": "2026-12-03T16:03:20+05:30",
+   "spinAt": "2026-12-03T16:07:20+05:30",
    "names": [
-    "Gaurav Goel",
-    "Madhu Gupta",
-    "Veena Sharda"
+    "Reema. Bansal",
+    "Gaurav Goel"
    ],
    "by": [
-    "Gaurav Goel",
-    "Madhu Gupta",
-    "Veena Sharda"
+    "Reema Bansal",
+    "Gaurav Goel"
    ],
-   "w": "Aw=="
+   "w": "AQ=="
   },
   {
    "date": "12/11/2026",
    "title": "Lucky 101",
    "range": "Nov wheel 4 of 5 · registrations 05/11–14/11",
-   "spinAt": "2026-12-03T16:04:30+05:30",
+   "spinAt": "2026-12-03T16:08:30+05:30",
    "names": [
-    "Gaurav Goel",
-    "Reema. Bansal",
-    "Sonam Singh"
+    "Veena Sharda",
+    "Madhu Gupta"
    ],
    "by": [
-    "Gaurav Goel",
-    "Reema Bansal",
-    "Veena Sharda"
+    "Veena Sharda",
+    "Madhu Gupta"
    ],
    "w": "AQ=="
   },
@@ -75,16 +65,24 @@
    "date": "13/11/2026",
    "title": "Lucky 101",
    "range": "Nov wheel 5 of 5 · registrations 05/11–14/11",
-   "spinAt": "2026-12-03T16:05:40+05:30",
+   "spinAt": "2026-12-03T16:09:40+05:30",
    "names": [
-    "Madhu Gupta",
-    "Reema. Bansal",
-    "Praveen Goel"
+    "Sonam Singh",
+    "Lata goel",
+    "Gaurav goel",
+    "Poonam Tomar",
+    "Manju",
+    "Silby",
+    "Geeta"
    ],
    "by": [
-    "Madhu Gupta",
-    "Reema Bansal",
-    "Praveen Goel"
+    "Veena Sharda",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
    ],
    "w": "AA=="
   },
@@ -92,7 +90,7 @@
    "date": "20/11/2026",
    "title": "Lucky 311",
    "range": "registrations 02/11–19/11",
-   "spinAt": "2026-12-03T16:06:50+05:30",
+   "spinAt": "2026-12-03T16:10:50+05:30",
    "names": [
     "Swati agrawal",
     "Reema. Bansal",
@@ -109,7 +107,7 @@
    "date": "22/11/2026",
    "title": "Lucky 251",
    "range": "registrations 12/11–21/11",
-   "spinAt": "2026-12-03T16:08:00+05:30",
+   "spinAt": "2026-12-03T16:12:00+05:30",
    "names": [
     "Reema. Bansal",
     "Punam singhal"
@@ -118,13 +116,13 @@
     "Reema Bansal",
     "Punam singhal"
    ],
-   "w": "Aw=="
+   "w": "Ag=="
   },
   {
    "date": "02/12/2026",
    "title": "Lucky 101",
    "range": "13/11/2026 – 01/12/2026",
-   "spinAt": "2026-12-03T16:09:10+05:30",
+   "spinAt": "2026-12-03T16:13:10+05:30",
    "names": [
     "Saloni Gandhi",
     "Punam singhal",
@@ -141,24 +139,18 @@
     "Swati Agarwal",
     "Swati Agarwal"
    ],
-   "w": "Aw=="
+   "w": "AA=="
   },
   {
    "date": "03/12/2026",
    "title": "Lucky 201",
    "range": "02/12/2026 – 02/12/2026",
-   "spinAt": "2026-12-03T16:10:20+05:30",
+   "spinAt": "2026-12-03T16:14:20+05:30",
    "names": [
-    "Punam singhal",
     "Swati agrawal",
-    "Monika",
-    "Kusum goel",
     "Anjali khanna"
    ],
    "by": [
-    "Punam singhal",
-    "Swati Agarwal",
-    "Swati Agarwal",
     "Swati Agarwal",
     "Anjali khanna"
    ],
@@ -168,7 +160,7 @@
    "date": "04/12/2026",
    "title": "Lucky 101",
    "range": "03/12/2026 – 03/12/2026",
-   "spinAt": "2026-12-03T16:11:30+05:30",
+   "spinAt": "2026-12-03T16:15:30+05:30",
    "names": [
     "Swati agrawal",
     "Lata goel",
@@ -187,7 +179,7 @@
     "",
     ""
    ],
-   "w": "AQ=="
+   "w": "AA=="
   }
  ]
 }
