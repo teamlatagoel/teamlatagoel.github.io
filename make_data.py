@@ -9,7 +9,7 @@ spec.json:
    "draws": [{"title": "Lucky 101", "date": "DD/MM/YYYY", "range": "text", "names": [{"name": "A", "by": "Submitted By"}, "B"]}, ...]}
   (a name can be a plain string or {"name", "by"}; "by" = who submitted the form)
   All draws spin today, back to back: the first at `start` (IST), each next one
-  gap_sec later. Each winner is picked with secrets.randbelow.
+  gap_sec later. Names on each wheel are shuffled; each winner is picked with secrets.randbelow.
 
 Prints one line per draw:  title<TAB>DD/MM/YYYY<TAB>winner<TAB>submitted by
 Draws already in data.json from earlier days are moved into "history".
@@ -48,6 +48,7 @@ else:
     for k, d in enumerate(spec["draws"]):
         raw = [n if isinstance(n, dict) else {"name": n} for n in d["names"]]
         raw = [r for r in raw if str(r.get("name", "")).strip()]
+        secrets.SystemRandom().shuffle(raw)  # shuffle the order of names on each wheel
         names = [r["name"].strip() for r in raw]
         by = [str(r.get("by", "")).strip() for r in raw]
         assert names, "draw has no names: " + d["date"]
