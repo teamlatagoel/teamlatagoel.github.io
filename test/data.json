@@ -2,27 +2,61 @@
  "history": [],
  "draws": [
   {
-   "date": "03/12/2026",
+   "date": "13/11/2026",
    "title": "Lucky 101",
-   "range": "05/11/2026 – 03/12/2026",
-   "spinAt": "2026-12-03T15:28:00+05:30",
+   "range": "12/11/2026 – 12/11/2026",
+   "spinAt": "2026-12-03T15:37:00+05:30",
    "names": [
-    "Reema. Bansal",
-    "Veena Sharda",
     "Sonam Singh",
     "Praveen Goel",
     "Lata goel",
     "Gaurav Goel",
-    "Madhu Gupta",
+    "Madhu Gupta"
+   ],
+   "by": [
+    "Veena Sharda",
+    "Praveen Goel",
+    "Praveen Goel",
+    "Gaurav Goel",
+    "Madhu Gupta"
+   ],
+   "w": "AQ=="
+  },
+  {
+   "date": "02/12/2026",
+   "title": "Lucky 101",
+   "range": "13/11/2026 – 01/12/2026",
+   "spinAt": "2026-12-03T15:38:15+05:30",
+   "names": [
     "Saloni Gandhi",
     "Punam singhal",
     "Swati agrawal",
     "Meena Sakhuja",
     "Monika",
-    "Kusum goel",
+    "Kusum goel"
+   ],
+   "by": [
+    "Mamta Gandhi",
+    "Punam singhal",
+    "Swati Agarwal",
+    "Meena Sakhuja",
+    "Swati Agarwal",
+    "Swati Agarwal"
+   ],
+   "w": "AA=="
+  },
+  {
+   "date": "03/12/2026",
+   "title": "Lucky 101",
+   "range": "02/12/2026 – 02/12/2026",
+   "spinAt": "2026-12-03T15:39:30+05:30",
+   "names": [
     "Anjali khanna"
    ],
-   "w": "AQI="
+   "by": [
+    "Anjali khanna"
+   ],
+   "w": "AA=="
   }
  ]
 }
